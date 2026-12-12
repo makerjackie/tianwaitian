@@ -1,0 +1,9 @@
+.DS_Store
+*.blend
+*.blend[0-9]*
+__pycache__/
+*.py[cod]
+.venv/
+blender/build*/
+.env
+.env.*

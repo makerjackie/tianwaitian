@@ -1,0 +1,10 @@
+/build/
+.venv/
+__pycache__/
+*.py[cod]
+*.blend
+*.blend[0-9]*
+*.mp4
+*.wav
+*.m4a
+.DS_Store

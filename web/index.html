@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101318">
+<title>天外天 · 云阙</title>
+<meta name="description" content="一镜飞越玉带桥，穿过月门，与白鹤同游。观看三十秒无声三维短片，在晨光、晚霞与月色中自由探索云上宫阙。">
+<meta property="og:title" content="天外天 · 云阙">
+<!-- To publish a social preview, set og:image to the absolute URL of your copy of art/cover-16x9.jpg. -->
+<link rel="icon" href="mark.svg">
+<link rel="preload" as="image" href="art/hero.webp">
+<link rel="preload" as="image" href="art/title.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.5 4Q5.5 2.6 7 3.3l14 8q1.2.7 0 1.5L7 20.7q-1.5.7-1.5-.7Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="m12 1.7 9 5.15v10.3l-9 5.15-9-5.15V6.85Zm0 10.3L3 6.85M12 12l9-5.15M12 12v10.3"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M9 21v-6H3m12 6v-6h6"/></symbol>
+<symbol id="photo" viewBox="0 0 24 24"><path d="M3 4h18v16H3Zm0 12 5-5 5 5 3-3 5 5"/><circle cx="15.8" cy="8.7" r="1.6"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15.5 4-8 8 8 8"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m8.5 4 8 8-8 8"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v14M6 10l6 6 6-6M3 16v5h18v-5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.4 5.7M4 5v7h6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 19 5M6 5h13v13"/></symbol>
+</defs></svg>
+<main id="home">
+ <div class="backdrop"><img class="photo showing" id="bg" src="art/hero.webp" alt="金龙环绕朱柱，白衣人仰望月门" fetchpriority="high"><img class="photo" id="bgAlt" alt=""><div id="embers"></div></div>
+ <header class="mast"><div class="mark"><img src="mark.svg" alt="">云阙</div>
+ <nav aria-label="影片资料">
+ <button data-open="stills"><svg><use href="#photo"/></svg>封面与剧照</button>
+ <button data-open="about">关于影片</button>
+ <button class="icon" id="fs" aria-label="全屏" title="全屏"><svg><use href="#full"/></svg></button>
+ </nav></header>
+ <section class="feature">
+ <h1><img src="art/title.png" alt="天外天"></h1>
+ <p class="poem">梦入青云处，方知天外天。</p>
+ <div class="actions">
+ <button class="primary" data-open="cinema" title="观看 30 秒无声版"><svg><use href="#play"/></svg>观看正片<span>00:30</span></button>
+ <button class="secondary" data-open="walk"><svg><use href="#box"/></svg>三维漫游</button>
+ </div>
+ </section>
+ <footer class="foot">
+ <div class="caption" aria-live="polite"><span class="count"><em id="num">03</em> / 06</span><i></i><span id="caption">穿月门</span></div>
+ <div class="scenes"><button class="icon" data-step="-1" aria-label="上一景"><svg><use href="#prev"/></svg></button><div id="reel" aria-label="选择背景剧照"></div><button class="icon" data-step="1" aria-label="下一景"><svg><use href="#next"/></svg></button></div>
+ </footer>
+</main>
+<dialog id="cinema" aria-label="天外天 无声正片">
+ <video playsinline controls preload="none" poster="art/cover-16x9.jpg"></video>
+ <div id="buffer" hidden role="status"><span id="bufferText">载入影片</span><progress max="100" value="0" aria-label="缓冲"></progress></div>
+ <button id="pressPlay" aria-label="播放影片" hidden><svg><use href="#play"/></svg></button>
+ <button class="icon close" data-close aria-label="关闭放映"><svg><use href="#x"/></svg></button>
+ <a hidden id="movieLink" href="film.mp4">打开视频文件 ↗</a>
+</dialog>
+<dialog id="stills" aria-label="封面与剧照">
+ <header class="bar"><h2>封面与剧照</h2><div class="row">
+ <a class="textlink" id="download" download><svg><use href="#down"/></svg>保存原图</a>
+ <button class="icon close" data-close aria-label="关闭影集"><svg><use href="#x"/></svg></button></div></header>
+ <div id="galleryStage"><button class="icon" data-step="-1" aria-label="上一张"><svg><use href="#prev"/></svg></button>
+ <div id="lightbox" tabindex="0"><img id="large" alt=""></div>
+ <button class="icon" data-step="1" aria-label="下一张"><svg><use href="#next"/></svg></button></div>
+ <p id="titlePic" aria-live="polite"></p><div id="prints"></div>
+</dialog>
+<dialog id="walk" aria-label="三维漫游">
+ <canvas id="view" tabindex="0" aria-label="云阙三维场景，拖动旋转，滑轮或双指缩放"></canvas>
+ <header class="bar"><h2><svg><use href="#box"/></svg>三维漫游</h2>
+ <button class="icon close" data-close aria-label="结束漫游"><svg><use href="#x"/></svg></button></header>
+ <div id="loading" role="status">正在载入云阙…</div>
+ <div id="tools" hidden>
+ <div id="lights" class="switch" aria-label="光照"><button aria-pressed="true">晨曦</button><button>晚霞</button><button>月夜</button></div>
+ <div id="zoomers"><button class="icon" data-zoom=".8" aria-label="拉近"><svg><use href="#plus"/></svg></button><button class="icon" data-zoom="1.25" aria-label="拉远"><svg><use href="#minus"/></svg></button><button class="icon" id="resetView" aria-label="重置视角"><svg><use href="#reset"/></svg></button></div>
+ <div id="visit"><span class="hint">拖动旋转 · 滚轮或双指缩放</span>
+ <div id="ride" hidden><button id="glide" class="icon" aria-label="暂停飞行"><svg><use href="#pause"/></svg></button><input id="clock" type="range" min="0" max="30" step=".01" value="0" aria-label="飞行进度"><output id="elapsed">00:00</output></div>
+ <div class="switch" id="poses" aria-label="机位"><button aria-pressed="true">全景</button><button>月门</button><button>飞廊</button><button title="沿摄影机轨迹飞行">跟飞</button></div></div>
+ </div>
+</dialog>
+<dialog id="about" aria-label="关于影片">
+ <button class="icon close" data-close aria-label="关闭介绍"><svg><use href="#x"/></svg></button>
+ <img src="art/344.jpg" loading="lazy" alt="群鹤与云海">
+ <article><h2>天外天 · 云阙</h2>
+ <p>天接云涛连晓雾，星河欲转千帆舞。<br><small>李清照《渔家傲》</small></p>
+ <p>从观云台起飞，穿过玉带桥下的石拱入殿，穿过月门，追上飞鹤。飞过殿后的云海，再回头看松影下的灯火。</p>
+ <p class="colophon">三维动画　／　Blender　／　30 秒<br>
+ 漫游使用殿宇的简化模型，可自由切换时辰和视角。<br>
+ 开源版影片为无声版。<a href="https://tianwaitian-yunque.grey-hero-5712.chatgpt.site/" target="_blank" rel="noopener noreferrer">体验有配乐的线上版本 <svg><use href="#arrow"/></svg></a></p></article>
+</dialog>
+<script type="module" src="./site.js"></script>
+</body></html>
